@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基于智能体的软件开发 · 学习清单</title>
+<style>
+  :root {
+    --fg: #1a1d24;
+    --muted: #5c6470;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --border: #e6e8ec;
+    --accent: #2563eb;
+    --green: #16a34a;
+    --purple: #7c3aed;
+    --orange: #ea580c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 64px; }
+  header { text-align: center; margin-bottom: 40px; }
+  .kicker {
+    display: inline-block; font-size: 13px; letter-spacing: 2px; color: var(--accent);
+    border: 1px solid #c7d7f5; background: #eef4ff; padding: 4px 12px; border-radius: 999px; margin-bottom: 16px;
+  }
+  h1 { font-size: 30px; font-weight: 700; letter-spacing: 1px; }
+  .subtitle { margin-top: 10px; font-size: 16px; color: var(--muted); }
+  .intro {
+    margin-top: 22px; font-size: 15px; color: var(--muted); text-align: left;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px;
+  }
+  .intro strong { color: var(--fg); }
+
+  .section-title { font-size: 22px; font-weight: 700; margin: 44px 0 4px; }
+  .section-sub { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+
+  /* 阶段 */
+  .phase { margin-top: 40px; }
+  .phase-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .phase-num {
+    flex: none; width: 34px; height: 34px; border-radius: 9px; color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; font-size: 17px;
+  }
+  .phase-title { font-size: 21px; font-weight: 700; }
+  .phase-desc { font-size: 14px; color: var(--muted); margin: -6px 0 16px 46px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 14px;
+  }
+  .card-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .card-title { font-size: 16px; font-weight: 700; }
+  .badge {
+    font-size: 11px; padding: 2px 9px; border-radius: 999px; font-weight: 600;
+    background: #f0f1f4; color: var(--muted); white-space: nowrap;
+  }
+  .card-desc { font-size: 14px; color: #3a414c; margin-top: 8px; }
+  .card-meta { margin-top: 10px; font-size: 12.5px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+  .card-meta span::before { content: "·"; margin-right: 6px; opacity: .6; }
+  .card-links { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+  a.btn {
+    display: inline-block; text-decoration: none; font-size: 13.5px; font-weight: 600;
+    padding: 7px 15px; border-radius: 8px; border: 1px solid var(--border); color: var(--fg);
+    background: #fff; transition: all .15s;
+  }
+  a.btn:hover { border-color: var(--accent); color: var(--accent); }
+  a.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  a.btn.primary:hover { background: #1d4ed8; }
+
+  /* 时间规划双轨 */
+  .segment {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    margin-bottom: 18px; overflow: hidden;
+  }
+  .seg-head {
+    display: flex; align-items: center; gap: 10px; padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .seg-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+  .seg-name { font-size: 16px; font-weight: 700; }
+  .seg-date { font-size: 13px; color: var(--muted); margin-left: auto; }
+  .track-row { display: flex; align-items: stretch; }
+  .track-col { padding: 14px 20px; flex: 1; min-width: 0; }
+  .track-col.competition { background: #fff8f2; border-right: 1px solid var(--border); flex: 0 0 42%; }
+  .track-col.learning { background: #f6f9ff; }
+  .track-label {
+    font-size: 12.5px; font-weight: 700; letter-spacing: .5px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .track-label .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .track-label.comp { color: var(--orange); }
+  .track-label.comp .dot { background: var(--orange); }
+  .track-label.learn { color: var(--accent); }
+  .track-label.learn .dot { background: var(--accent); }
+  .competition .track-body { font-size: 14px; color: #4a3a2a; }
+  .learning ul { list-style: none; }
+  .learning li {
+    font-size: 14px; color: #2b3440; padding: 5px 0; border-bottom: 1px dashed #dfe6f3;
+  }
+  .learning li:last-child { border-bottom: none; }
+  .learning li .wk { color: var(--accent); font-weight: 600; font-size: 12.5px; margin-right: 6px; }
+  .timeline-note {
+    margin-top: 6px; font-size: 13px; color: var(--muted);
+    background: #fff; border: 1px dashed var(--border); border-radius: 10px; padding: 12px 18px;
+  }
+
+  .note {
+    margin-top: 44px; background: #fffbf0; border: 1px solid #f3e3b8; border-radius: 12px;
+    padding: 16px 22px; font-size: 13.5px; color: #6b5a1e;
+  }
+  .note b { color: #5c4c12; }
+  .note li { margin: 4px 0 4px 18px; }
+  footer { margin-top: 30px; text-align: center; font-size: 12.5px; color: #9aa1ab; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="kicker">软件外包创新实践实验室 · 2027 大学生软件外包创新应用大赛备赛</span>
+    <h1>基于智能体的软件开发 · 学习清单</h1>
+    <p class="subtitle">大模型 / 智能体辅助软件开发 —— 三阶段学习清单</p>
+    <div class="intro">
+      这是一份<strong>学习清单</strong>，围绕一个核心——<strong>学会让 AI 协作开发软件</strong>，为 2027 年大学生软件外包创新应用大赛做技术储备。
+      课程按「入门热身 → 系统学习 → 补基础」三阶段组织；页面末尾附一份「备赛 + 学习」的时间规划，说明这些课怎么学、什么时间学。
+    </div>
+  </header>
+
+  <!-- 学习课程清单 -->
+  <h2 class="section-title">学习课程清单（按三阶段）</h2>
+  <p class="section-sub">点链接直接学；每门课在页末时间规划里对应到具体时间。</p>
+
+  <section class="phase">
+    <div class="phase-head">
+      <div class="phase-num" style="background:var(--green)">1</div>
+      <div class="phase-title">入门热身</div>
+    </div>
+    <p class="phase-desc">目标：快速上手，建立「跟 coding agent 协作」的手感</p>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Agentic AI</span>
+        <span class="badge">DeepLearning.AI · 吴恩达</span>
+      </div>
+      <div class="card-desc">学习智能体的四大设计模式：反思、工具调用、规划、多智能体协作。入门智能体思维的最佳起点。</div>
+      <div class="card-meta"><span>约 1–2 小时</span><span>英文 · 多数有中文字幕</span></div>
+      <div class="card-links"><a class="btn primary" href="https://www.deeplearning.ai/courses/agentic-ai/" target="_blank">开始学习 →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Claude Code: A Highly Agentic Coding Assistant</span>
+        <span class="badge">DeepLearning.AI · Anthropic 官方讲师</span>
+      </div>
+      <div class="card-desc">用 Claude Code 做三个实战：扩展 RAG 聊天机器人、重构 Jupyter 数据并做成看板、从 Figma 稿生成前端。含 CLAUDE.md、并行会话、Git 工作流、MCP 接入。</div>
+      <div class="card-meta"><span>约 2 小时</span><span>英文</span><span>建议有 Python / Git 基础</span></div>
+      <div class="card-links"><a class="btn primary" href="https://www.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant" target="_blank">开始学习 →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Learn Agentic Coding</span>
+        <span class="badge">Scrimba · 免费</span>
+      </div>
+      <div class="card-desc">边看边练的免费入门课：提示词、plan mode、AGENTS.md、测试约束 AI、Git、权限、MCP、skills、保密。学完能搭出一个「AI 智能体可以直接上手改」的项目。</div>
+      <div class="card-meta"><span>约 2 小时</span><span>英文</span><span>免费</span></div>
+      <div class="card-links"><a class="btn primary" href="https://scrimba.com/learn-agentic-coding-c0g68l84pg" target="_blank">开始学习 →</a></div>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="phase-head">
+      <div class="phase-num" style="background:var(--accent)">2</div>
+      <div class="phase-title">系统学习（主线）</div>
+    </div>
+    <p class="phase-desc">目标：把「智能体辅助开发」学成体系</p>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">CS146S: The Modern Software Developer</span>
+        <span class="badge">Stanford · Mihail Eric</span>
+      </div>
+      <div class="card-desc">专门讲「用智能体做软件开发」的课程，最对口。覆盖：从零手写一个 coding agent、MCP、agent skills、规格驱动开发、CLAUDE.md / AGENTS.md、AI 代码审查、AI 测试与安全、多智能体「软件工厂」。每周一个动手作业，Cursor、Anthropic、Cognition、Semgrep 等公司负责人做客座。</div>
+      <div class="card-meta"><span>10 周</span><span>英文 · 大纲与 slides 免费公开</span><span>有中文笔记</span></div>
+      <div class="card-links">
+        <a class="btn primary" href="https://themodernsoftware.dev/" target="_blank">课程官网（大纲 + Slides）→</a>
+        <a class="btn" href="https://aiknow.org.cn/courses/third-party/modern-software-dev/" target="_blank">中文学习笔记 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="phase-head">
+      <div class="phase-num" style="background:var(--purple)">3</div>
+      <div class="phase-title">补基础（进阶）</div>
+    </div>
+    <p class="phase-desc">目标：把智能体的底层原理补扎实 · 边做边学</p>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">LLM Agents MOOC（Fall 2024）</span>
+        <span class="badge">UC Berkeley · Dawn Song</span>
+      </div>
+      <div class="card-desc">最经典的智能体公开课，免费视频。覆盖 LLM 原理、推理、规划、工具调用、RAG、代码生成、评估、安全。其中一讲「Agents for Software Development」专门讲 SWE-agent / OpenHands。</div>
+      <div class="card-meta"><span>一学期 · 免费</span><span>英文 · 视频在 YouTube</span></div>
+      <div class="card-links"><a class="btn primary" href="https://rdi.berkeley.edu/llm-agents/f24" target="_blank">课程主页 →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">Advanced LLM Agents（Spring 2025）</span>
+        <span class="badge">UC Berkeley · Dawn Song</span>
+      </div>
+      <div class="card-desc">进阶版，深入推理、规划，重点讲 LLM 的代码生成与程序验证。想深入「让 AI 写对代码、验证代码」的人上。</div>
+      <div class="card-meta"><span>一学期 · 免费</span><span>英文 · 视频在 YouTube</span></div>
+      <div class="card-links"><a class="btn primary" href="https://rdi.berkeley.edu/adv-llm-agents/sp25" target="_blank">课程主页 →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <span class="card-title">CS329Z: Engineering AI Agents</span>
+        <span class="badge">Stanford · Diyi Yang</span>
+      </div>
+      <div class="card-desc">智能体工程系统课：RAG、工具调用、agent loops、DSPy / LangGraph、记忆与多智能体、评估、安全。有一讲「Coding Agents」专门拆解 SWE-agent / Claude Code / OpenHands 的架构。</div>
+      <div class="card-meta"><span>一学期</span><span>英文 · slides + 视频公开</span></div>
+      <div class="card-links"><a class="btn primary" href="https://cs329z.stanford.edu/" target="_blank">课程主页 →</a></div>
+    </div>
+  </section>
+
+  <!-- 时间规划双轨 -->
+  <h2 class="section-title">怎么学 · 什么时间学（备赛与学习双线规划）</h2>
+  <p class="section-sub">寒假 2027-01-18 开始 · 下学期 2027-02-28 到校、03-01 上课</p>
+
+  <div class="segment">
+    <div class="seg-head">
+      <span class="seg-dot" style="background:var(--green)"></span>
+      <span class="seg-name">寒假前</span>
+      <span class="seg-date">2026-12-29 → 2027-01-17</span>
+    </div>
+    <div class="track-row">
+      <div class="track-col competition">
+        <div class="track-label comp"><span class="dot"></span>比赛备赛线（整体）</div>
+        <div class="track-body">确定赛道方向 → 题目初稿 → 题目定稿，并摸清组队意向。具体节点以组委会通知为准。</div>
+      </div>
+      <div class="track-col learning">
+        <div class="track-label learn"><span class="dot"></span>技术学习线（建议，可灵活调整）</div>
+        <ul>
+          <li><span class="wk">第1周</span>Agentic AI（吴恩达）</li>
+          <li><span class="wk">第2周</span>Claude Code 短课</li>
+          <li><span class="wk">第3周</span>Scrimba《Learn Agentic Coding》</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="seg-head">
+      <span class="seg-dot" style="background:var(--accent)"></span>
+      <span class="seg-name">寒假</span>
+      <span class="seg-date">2027-01-18 → 2027-02-27</span>
+    </div>
+    <div class="track-row">
+      <div class="track-col competition">
+        <div class="track-label comp"><span class="dot"></span>比赛备赛线（整体）</div>
+        <div class="track-body">寒假期间整体完成：技术方案确定、需求分析、关键技术调研与预研、关键技术 demo 验证、数据积累与准备。开学前全部就绪即可，不必卡周。</div>
+      </div>
+      <div class="track-col learning">
+        <div class="track-label learn"><span class="dot"></span>技术学习线（主线 CS146S，建议节奏）</div>
+        <ul>
+          <li><span class="wk">第1周</span>CS146S W1–2：LLM 原理 / 提示词 + coding agent 解剖 + MCP</li>
+          <li><span class="wk">第2周</span>CS146S W3–4：AI IDE + 规格驱动开发</li>
+          <li><span class="wk">第3周</span>（春节周，可放缓）CS146S W6：AI 测试与安全</li>
+          <li><span class="wk">第4周</span>CS146S W7–8：AI 代码审查 + 自动化应用生成</li>
+          <li><span class="wk">第5周</span>CS146S W9–10（略读）：运维 + 软件工厂</li>
+          <li><span class="wk">第6周</span>收尾复习 + 补基础开头</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="seg-head">
+      <span class="seg-dot" style="background:var(--purple)"></span>
+      <span class="seg-name">开学后</span>
+      <span class="seg-date">2027-02-28 到校 · 03-01 上课</span>
+    </div>
+    <div class="track-row">
+      <div class="track-col competition">
+        <div class="track-label comp"><span class="dot"></span>比赛备赛线（整体）</div>
+        <div class="track-body">组队报名（等组委会通知）→ 开始动手开发。</div>
+      </div>
+      <div class="track-col learning">
+        <div class="track-label learn"><span class="dot"></span>技术学习线（边做边学）</div>
+        <ul>
+          <li><span class="wk">长期</span>补基础：Berkeley LLM Agents MOOC / Stanford CS329Z（选学）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline-note">
+    ⚠️ 备赛线目前有较多不确定因素，最终以大赛组委会通知为准；学习线仅为建议规划，每位同学可按自己的时间和基础灵活调整。
+  </div>
+
+  <div class="note">
+    <b>几点提醒：</b>
+    <ul>
+      <li>课程均为英文，视频多在 YouTube，需要能访问外网；<b>CS146S 的 slides 是普通网页可直接打开</b>，且有中文笔记，可当主教材。</li>
+      <li>备赛线以大赛组委会通知为准；学习线仅为建议节奏，可按个人时间灵活调整。</li>
+      <li>CS146S 部分作业仓库仅 Stanford 校内可见，但大纲、slides、阅读清单都是公开的，自学够用。</li>
+    </ul>
+  </div>
+
+  <footer>软件外包创新实践实验室 · 2027 大学生软件外包创新应用大赛备赛</footer>
+</div>
+</body>
+</html>
