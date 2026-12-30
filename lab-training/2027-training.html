@@ -6,11 +6,11 @@
 <title>2027 国赛启动 · 新成员培训 — 软件外包创新实践实验室</title>
 <style>
   :root {
-    --ink: #1a1d24;
-    --muted: #5c6470;
-    --faint: #9aa1ab;
-    --line: #e6e8ec;
-    --bg: #f6f7f9;
+    --ink: #11141a;
+    --muted: #475069;
+    --faint: #8b93a3;
+    --line: #e2e5ea;
+    --bg: #f4f6f9;
     --card: #ffffff;
     --accent: #2563eb;
     --accent-2: #1d4ed8;
@@ -29,110 +29,103 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  #progress { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: linear-gradient(90deg, var(--accent), var(--orange)); z-index: 60; transition: width .25s ease; }
+  #progress { position: fixed; top: 0; left: 0; height: 5px; width: 0; background: linear-gradient(90deg, var(--accent), var(--orange)); z-index: 60; transition: width .25s ease; }
 
   #deck { position: fixed; inset: 0; }
   .slide {
     position: absolute; inset: 0;
     display: flex; align-items: center; justify-content: center;
-    padding: 68px 84px 84px; background: var(--bg);
+    padding: 44px 68px 100px; background: var(--bg);
     opacity: 0; visibility: hidden; transform: translateY(12px);
     transition: opacity .35s ease, transform .35s ease, visibility .35s;
   }
   .slide.active { opacity: 1; visibility: visible; transform: none; }
-  .slide-inner { width: 100%; max-width: 1140px; }
+  .slide-inner { width: 100%; max-width: 1280px; }
 
-  .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; }
-  .kicker::before { content: ""; width: 26px; height: 3px; background: var(--accent); border-radius: 2px; }
-  h1.title { font-size: clamp(30px, 4vw, 46px); font-weight: 800; letter-spacing: .5px; line-height: 1.22; }
-  .lead { margin-top: 14px; font-size: clamp(15px, 1.7vw, 19px); color: var(--muted); line-height: 1.6; max-width: 880px; }
-  .rule { width: 64px; height: 4px; background: var(--accent); border-radius: 2px; margin: 22px 0 26px; }
+  .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: clamp(16px, 1.7vw, 21px); font-weight: 800; letter-spacing: 2px; color: var(--accent); margin-bottom: 10px; }
+  .kicker::before { content: ""; width: 30px; height: 4px; background: var(--accent); border-radius: 2px; }
+  h1.title { font-size: clamp(42px, 5.5vw, 72px); font-weight: 800; letter-spacing: .5px; line-height: 1.12; }
+  .lead { margin-top: 12px; font-size: clamp(23px, 2.6vw, 34px); color: var(--muted); line-height: 1.4; max-width: 1100px; }
+  .rule { width: 72px; height: 5px; background: var(--accent); border-radius: 2px; margin: 16px 0 22px; }
 
   ul.list { list-style: none; }
-  ul.list > li { position: relative; padding-left: 26px; margin: 11px 0; font-size: clamp(15px, 1.55vw, 18px); line-height: 1.55; }
-  ul.list > li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 9px; height: 9px; border-radius: 3px; background: var(--accent); }
+  ul.list > li { position: relative; padding-left: 32px; margin: 9px 0; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.38; }
+  ul.list > li::before { content: ""; position: absolute; left: 4px; top: .6em; width: 13px; height: 13px; border-radius: 4px; background: var(--accent); }
   ul.list.orange > li::before { background: var(--orange); }
   b.hl { color: var(--accent); } b.hl-o { color: var(--orange); } b.hl-g { color: var(--green); } b.hl-p { color: var(--purple); }
 
-  .grid { display: grid; gap: 18px; }
+  .grid { display: grid; gap: 16px; }
   .grid.two { grid-template-columns: 1fr 1fr; }
   .grid.three { grid-template-columns: 1fr 1fr 1fr; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
-  .card .card-title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-  .card .card-title .no { flex: none; width: 30px; height: 30px; border-radius: 9px; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
-  .card p, .card li { font-size: 14.5px; line-height: 1.55; color: #3a414c; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; box-shadow: 0 1px 3px rgba(15,23,42,.05); }
+  .card .card-title { font-size: clamp(22px, 2.5vw, 32px); font-weight: 800; display: flex; align-items: center; gap: 12px; line-height: 1.2; }
+  .card .card-title .no { flex: none; width: 42px; height: 42px; border-radius: 12px; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 800; }
+  .card p, .card li { font-size: clamp(19px, 2.2vw, 28px); line-height: 1.42; color: #232936; }
   .card ul { list-style: none; margin-top: 8px; }
-  .card ul li { position: relative; padding-left: 16px; margin: 6px 0; }
-  .card ul li::before { content: "›"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+  .card ul li { position: relative; padding-left: 22px; margin: 6px 0; }
+  .card ul li::before { content: "›"; position: absolute; left: 4px; color: var(--accent); font-weight: 800; }
 
-  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; letter-spacing: .5px; }
-  .tag.blue { background: #eef4ff; color: var(--accent); }
-  .tag.orange { background: #fff1e6; color: var(--orange); }
-  .tag.green { background: #ecf9f0; color: var(--green); }
-  .tag.purple { background: #f3ecff; color: var(--purple); }
-
-  .timeline { position: relative; margin: 6px 0 0 6px; padding-left: 28px; }
-  .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
-  .tl-item { position: relative; margin: 18px 0; }
-  .tl-item::before { content: ""; position: absolute; left: -27px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 3px solid #cfe0ff; }
+  .timeline { position: relative; margin: 4px 0 0 6px; padding-left: 34px; }
+  .timeline::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 3px; background: var(--line); }
+  .tl-item { position: relative; margin: 16px 0; }
+  .tl-item::before { content: ""; position: absolute; left: -33px; top: 8px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 4px solid #cfe0ff; }
   .tl-item.o::before { background: var(--orange); border-color: #ffe0c7; }
   .tl-item.g::before { background: var(--green); border-color: #c7efd4; }
-  .tl-year { font-size: 13px; font-weight: 800; letter-spacing: 1px; color: var(--accent); }
+  .tl-year { font-size: clamp(17px, 1.9vw, 23px); font-weight: 800; letter-spacing: 1px; color: var(--accent); }
   .tl-item.o .tl-year { color: var(--orange); }
   .tl-item.g .tl-year { color: var(--green); }
-  .tl-item h4 { font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
-  .tl-item p { font-size: 14.5px; color: #3a414c; line-height: 1.55; }
+  .tl-item h4 { font-size: clamp(22px, 2.5vw, 32px); font-weight: 800; margin: 2px 0 4px; }
+  .tl-item p { font-size: clamp(19px, 2.2vw, 28px); color: #232936; line-height: 1.42; }
 
   .stats { display: flex; gap: 20px; flex-wrap: wrap; }
-  .stat { flex: 1; min-width: 150px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px 22px; text-align: center; }
-  .stat .num { font-size: clamp(34px, 5vw, 56px); font-weight: 800; letter-spacing: -1px; line-height: 1; }
-  .stat .lbl { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+  .stat { flex: 1; min-width: 150px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px 24px; text-align: center; }
+  .stat .num { font-size: clamp(52px, 6.5vw, 88px); font-weight: 800; letter-spacing: -1px; line-height: 1; }
+  .stat .lbl { margin-top: 12px; font-size: clamp(19px, 2.1vw, 27px); color: var(--muted); line-height: 1.35; }
 
-  .callout { border-radius: 14px; padding: 20px 24px; font-size: 16px; line-height: 1.6; }
-  .callout.warn { background: #fffbf0; border: 1px solid #f3e3b8; color: #6b5a1e; }
-  .callout.info { background: #eef4ff; border: 1px solid #c7d7f5; color: #1e3a5f; }
+  .callout { border-radius: 16px; padding: 18px 24px; font-size: clamp(20px, 2.3vw, 30px); line-height: 1.42; }
+  .callout.warn { background: #fffbf0; border: 1px solid #f3e3b8; color: #5f4f14; }
+  .callout.info { background: #eef4ff; border: 1px solid #c7d7f5; color: #16324f; }
   .callout b { font-weight: 800; }
 
-  .pill-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
-  .pill { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; font-size: 15px; font-weight: 600; }
+  .pill-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+  .pill { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 22px; font-size: clamp(19px, 2.2vw, 28px); font-weight: 700; }
 
-  a.btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 16px; font-weight: 700; padding: 13px 24px; border-radius: 12px; background: var(--accent); color: #fff; margin-top: 18px; transition: background .15s; }
+  a.btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: clamp(21px, 2.3vw, 30px); font-weight: 800; padding: 16px 30px; border-radius: 14px; background: var(--accent); color: #fff; margin-top: 20px; transition: background .15s; }
   a.btn:hover { background: var(--accent-2); }
 
-  /* agenda flow */
-  .flow { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
-  .flow-item { display: flex; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; }
-  .flow-item .fn { flex: none; width: 40px; height: 40px; border-radius: 10px; color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
-  .flow-item .ft { font-size: 16.5px; font-weight: 700; }
-  .flow-item .fd { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
-  .flow-item .arrow { margin-left: auto; color: #c3cad4; font-size: 18px; }
+  /* agenda */
+  .flow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
+  .flow-item { display: flex; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 15px 20px; }
+  .flow-item .fn { flex: none; width: 48px; height: 48px; border-radius: 12px; color: #fff; font-weight: 800; font-size: 21px; display: flex; align-items: center; justify-content: center; }
+  .flow-item .ft { font-size: clamp(21px, 2.3vw, 29px); font-weight: 800; line-height: 1.15; }
+  .flow-item .fd { font-size: clamp(16px, 1.7vw, 22px); color: var(--muted); margin-top: 4px; line-height: 1.3; }
 
   /* divider & cover */
   .slide.divider { background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #1e3a8a 100%); }
-  .slide.divider .big-no { font-size: clamp(70px, 12vw, 150px); font-weight: 800; color: rgba(255,255,255,.14); line-height: 1; }
+  .slide.divider .big-no { font-size: clamp(80px, 13vw, 170px); font-weight: 800; color: rgba(255,255,255,.15); line-height: 1; }
   .slide.divider h1 { color: #fff; }
-  .slide.divider .lead { color: #b9c4e0; }
+  .slide.divider .lead { color: #c7d2ec; }
   .slide.divider .kicker { color: #7ea2ff; }
   .slide.divider .kicker::before { background: #7ea2ff; }
   .slide.cover { background: linear-gradient(135deg, #0f172a 0%, #172554 60%, #1d4ed8 130%); }
   .slide.cover .kicker { color: #7ea2ff; }
   .slide.cover .kicker::before { background: #7ea2ff; }
-  .slide.cover h1 { color: #fff; font-size: clamp(34px, 5vw, 60px); }
+  .slide.cover h1 { color: #fff; font-size: clamp(48px, 6.5vw, 88px); }
   .slide.cover .lead { color: #c7d2ec; }
-  .cover-foot { margin-top: 34px; font-size: 15px; color: #8ea0c9; }
+  .cover-foot { margin-top: 36px; font-size: clamp(20px, 2.2vw, 28px); color: #9db0d4; }
 
-  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; gap: 16px; padding: 0 24px; background: rgba(15,23,42,.92); color: #cbd5e1; z-index: 50; backdrop-filter: blur(6px); }
-  #bar .title { font-size: 14px; font-weight: 600; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #counter { font-size: 13px; font-variant-numeric: tabular-nums; color: #94a3b8; white-space: nowrap; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 60px; display: flex; align-items: center; gap: 16px; padding: 0 24px; background: rgba(15,23,42,.92); color: #cbd5e1; z-index: 50; backdrop-filter: blur(6px); }
+  #bar .title { font-size: 16px; font-weight: 700; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #counter { font-size: 15px; font-variant-numeric: tabular-nums; color: #94a3b8; white-space: nowrap; }
   #bar .spacer { flex: 1; }
-  .navbtn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .15s; }
+  .navbtn { width: 42px; height: 42px; border-radius: 11px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .15s; }
   .navbtn:hover { background: #334155; border-color: #475569; }
   .navbtn:disabled { opacity: .35; cursor: default; }
-  .hint { font-size: 12px; color: #64748b; }
+  .hint { font-size: 14px; color: #64748b; }
 
   @media (max-width: 800px) {
-    .slide { padding: 46px 24px 76px; }
-    .grid.two, .grid.three { grid-template-columns: 1fr; }
+    .slide { padding: 40px 24px 80px; }
+    .grid.two, .grid.three, .flow { grid-template-columns: 1fr; }
     .hint { display: none; }
   }
 </style>
@@ -159,16 +152,16 @@
       <h1 class="title">今天按这条线走</h1>
       <div class="rule"></div>
       <div class="flow">
-        <div class="flow-item"><span class="fn" style="background:#64748b">1</span><div><div class="ft">相互认识</div><div class="fd">组长带组员介绍 · 个人自述 + 省赛收获</div></div><span class="arrow">→</span></div>
-        <div class="flow-item"><span class="fn" style="background:#2563eb">2</span><div><div class="ft">认识实验室</div><div class="fd">历史 · 两条业务线 · 比赛特点 · 今年成绩</div></div><span class="arrow">→</span></div>
-        <div class="flow-item"><span class="fn" style="background:#ea580c">3</span><div><div class="ft">加入实验室之后</div><div class="fd">梯队 · 真实项目价值 · 获得与付出 · 三个品质</div></div><span class="arrow">→</span></div>
-        <div class="flow-item"><span class="fn" style="background:#16a34a">4</span><div><div class="ft">AI 时代的学习方法</div><div class="fd">人机协作 · 控制动力 · quick learner · push</div></div><span class="arrow">→</span></div>
-        <div class="flow-item"><span class="fn" style="background:#7c3aed">5</span><div><div class="ft">环境与设备准备</div><div class="fd">设备 · GitHub · 云笔记 · 大模型 · Harness</div></div><span class="arrow">→</span></div>
-        <div class="flow-item"><span class="fn" style="background:#0891b2">6</span><div><div class="ft">进步与复盘 · 自主管理</div><div class="fd">怎么算进步 · 复盘三步 · 管理是最顶级能力</div></div><span class="arrow">→</span></div>
-        <div class="flow-item"><span class="fn" style="background:#4338ca">7</span><div><div class="ft">学习清单</div><div class="fd">三阶段课程：学会「和 AI 协作开发软件」</div></div><span class="arrow">→</span></div>
-        <div class="flow-item"><span class="fn" style="background:#ea580c">8</span><div><div class="ft">2027 国赛时间规划</div><div class="fd">放假前 · 寒假 · 开学后，两条主线</div></div></div>
+        <div class="flow-item"><span class="fn" style="background:#64748b">1</span><div><div class="ft">相互认识</div><div class="fd">组长带组员 · 个人自述 + 省赛收获</div></div></div>
+        <div class="flow-item"><span class="fn" style="background:#2563eb">2</span><div><div class="ft">认识实验室</div><div class="fd">历史 · 业务线 · 比赛 · 成绩</div></div></div>
+        <div class="flow-item"><span class="fn" style="background:#ea580c">3</span><div><div class="ft">加入实验室之后</div><div class="fd">梯队 · 真实项目 · 获得与付出 · 品质</div></div></div>
+        <div class="flow-item"><span class="fn" style="background:#16a34a">4</span><div><div class="ft">AI 时代的学习方法</div><div class="fd">人机协作 · 控制动力 · push</div></div></div>
+        <div class="flow-item"><span class="fn" style="background:#7c3aed">5</span><div><div class="ft">环境与设备准备</div><div class="fd">设备 · GitHub · 云笔记 · 大模型 · Harness</div></div></div>
+        <div class="flow-item"><span class="fn" style="background:#0891b2">6</span><div><div class="ft">进步 · 复盘 · 自主管理</div><div class="fd">怎么算进步 · 复盘 · 管理能力</div></div></div>
+        <div class="flow-item"><span class="fn" style="background:#4338ca">7</span><div><div class="ft">学习清单</div><div class="fd">三阶段：学会「和 AI 协作开发软件」</div></div></div>
+        <div class="flow-item"><span class="fn" style="background:#ea580c">8</span><div><div class="ft">2027 国赛时间规划</div><div class="fd">放假前 · 寒假 · 开学后</div></div></div>
       </div>
-      <p class="lead" style="margin-top:14px">一句话主线：<b class="hl">认识人 → 认识实验室 → 知道规则 → 知道怎么学 → 拿到工具 → 领任务</b>。</p>
+      <p class="lead" style="margin-top:16px">一句话主线：<b class="hl">认识人 → 认识实验室 → 知道规则 → 知道怎么学 → 拿到工具 → 领任务</b>。</p>
     </div>
   </section>
 
@@ -509,7 +502,7 @@
           <p style="margin-top:8px">调度动力的「机构」，业界叫 <b>harness</b>。它不是大模型，是平台/引擎。</p>
         </div>
         <div class="card">
-          <div class="card-title" style="font-size:15px">国产 · 腾讯 WorkBuddy / CodeBuddy<br>国外 · OpenAI Codex / Claude Code / Gemini</div>
+          <div class="card-title">国产 · 腾讯 WorkBuddy / CodeBuddy<br>国外 · OpenAI Codex / Claude Code / Gemini</div>
         </div>
       </div>
       <div class="pill-row">
@@ -579,7 +572,7 @@
           <div class="card-title"><span class="no" style="background:var(--orange)">①</span>一台计算设备（最优先）</div>
           <p style="margin-top:8px">现在最合适是<b>笔记本</b>，必须<b>了如指掌、完全掌控</b>：</p>
           <ul>
-            <li>硬件接口：外置接口都清楚，缺的转换头提前买好（别到接投影仪时才抓瞎）</li>
+            <li>硬件接口：外置接口都清楚，缺的转换头提前买好</li>
             <li>系统与软件：熟悉内置系统及常用功能</li>
             <li>应用与模型：上面跑的应用、大模型和 Harness</li>
           </ul>
@@ -657,12 +650,12 @@
           <p style="margin-top:8px">把别人解决问题的过程<b>转化为自己的思路</b>。</p>
         </div>
       </div>
-      <ul class="list" style="margin-top:18px">
+      <ul class="list" style="margin-top:16px">
         <li>不仅会解决，还要<b class="hl">把问题转成知识、萃取自己的知识</b>——别人看你的履历，要能看到这种能力与习惯。</li>
         <li>频率：有人<b>每天</b>（睡前 5 分钟）、有人<b>每周</b>、有人<b>每月</b>一次。</li>
-        <li>平台：用 <b class="hl">Notion</b> 记复盘；<b class="hl">GitHub</b> 发表见解；关注<b class="hl">技术博客</b>（国内外大量程序员在分享经验、求助难题）。</li>
+        <li>平台：用 <b class="hl">Notion</b> 记复盘；<b class="hl">GitHub</b> 发表见解；关注<b class="hl">技术博客</b>。</li>
       </ul>
-      <div class="callout info" style="margin-top:18px">时间一长，你这一年两年干了哪些事、积累了哪些资源和知识，<b>一目了然</b>。</div>
+      <div class="callout info" style="margin-top:16px">时间一长，你这一年两年干了哪些事、积累了哪些资源和知识，<b>一目了然</b>。</div>
     </div>
   </section>
 
