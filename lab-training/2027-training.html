@@ -895,7 +895,23 @@
     }
   }
 
+  // 自动适配：任一页内容若超出可视区域，等比缩小并居中，避免被裁掉
+  function fitSlide(s) {
+    var inner = s.querySelector('.slide-inner');
+    if (!inner) return;
+    inner.style.transform = 'none';
+    inner.style.transformOrigin = 'center center';
+    var cs = getComputedStyle(s);
+    var availW = s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var availH = s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var scale = Math.min(availW / inner.scrollWidth, availH / inner.scrollHeight, 1);
+    if (scale < 0.999) inner.style.transform = 'scale(' + scale + ')';
+  }
+  function fitAll() { slides.forEach(fitSlide); }
+
   render();
+  fitAll();
+  window.addEventListener('resize', fitAll);
 })();
 </script>
 </body>
