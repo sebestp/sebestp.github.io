@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 国赛启动 · 新成员培训 — 软件外包创新实践实验室</title>
+<style>
+  :root {
+    --ink: #1a1d24;
+    --muted: #5c6470;
+    --faint: #9aa1ab;
+    --line: #e6e8ec;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #2563eb;
+    --accent-2: #1d4ed8;
+    --orange: #ea580c;
+    --green: #16a34a;
+    --purple: #7c3aed;
+    --dark: #0f172a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background: var(--dark);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #progress { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: linear-gradient(90deg, var(--accent), var(--orange)); z-index: 60; transition: width .25s ease; }
+
+  #deck { position: fixed; inset: 0; }
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 68px 84px 84px; background: var(--bg);
+    opacity: 0; visibility: hidden; transform: translateY(12px);
+    transition: opacity .35s ease, transform .35s ease, visibility .35s;
+  }
+  .slide.active { opacity: 1; visibility: visible; transform: none; }
+  .slide-inner { width: 100%; max-width: 1140px; }
+
+  .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; }
+  .kicker::before { content: ""; width: 26px; height: 3px; background: var(--accent); border-radius: 2px; }
+  h1.title { font-size: clamp(30px, 4vw, 46px); font-weight: 800; letter-spacing: .5px; line-height: 1.22; }
+  .lead { margin-top: 14px; font-size: clamp(15px, 1.7vw, 19px); color: var(--muted); line-height: 1.6; max-width: 880px; }
+  .rule { width: 64px; height: 4px; background: var(--accent); border-radius: 2px; margin: 22px 0 26px; }
+
+  ul.list { list-style: none; }
+  ul.list > li { position: relative; padding-left: 26px; margin: 11px 0; font-size: clamp(15px, 1.55vw, 18px); line-height: 1.55; }
+  ul.list > li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 9px; height: 9px; border-radius: 3px; background: var(--accent); }
+  ul.list.orange > li::before { background: var(--orange); }
+  b.hl { color: var(--accent); } b.hl-o { color: var(--orange); } b.hl-g { color: var(--green); } b.hl-p { color: var(--purple); }
+
+  .grid { display: grid; gap: 18px; }
+  .grid.two { grid-template-columns: 1fr 1fr; }
+  .grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+  .card .card-title { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .card .card-title .no { flex: none; width: 30px; height: 30px; border-radius: 9px; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; }
+  .card p, .card li { font-size: 14.5px; line-height: 1.55; color: #3a414c; }
+  .card ul { list-style: none; margin-top: 8px; }
+  .card ul li { position: relative; padding-left: 16px; margin: 6px 0; }
+  .card ul li::before { content: "›"; position: absolute; left: 2px; color: var(--accent); font-weight: 700; }
+
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; letter-spacing: .5px; }
+  .tag.blue { background: #eef4ff; color: var(--accent); }
+  .tag.orange { background: #fff1e6; color: var(--orange); }
+  .tag.green { background: #ecf9f0; color: var(--green); }
+  .tag.purple { background: #f3ecff; color: var(--purple); }
+
+  .timeline { position: relative; margin: 6px 0 0 6px; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+  .tl-item { position: relative; margin: 18px 0; }
+  .tl-item::before { content: ""; position: absolute; left: -27px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 3px solid #cfe0ff; }
+  .tl-item.o::before { background: var(--orange); border-color: #ffe0c7; }
+  .tl-item.g::before { background: var(--green); border-color: #c7efd4; }
+  .tl-year { font-size: 13px; font-weight: 800; letter-spacing: 1px; color: var(--accent); }
+  .tl-item.o .tl-year { color: var(--orange); }
+  .tl-item.g .tl-year { color: var(--green); }
+  .tl-item h4 { font-size: 17px; font-weight: 700; margin: 2px 0 4px; }
+  .tl-item p { font-size: 14.5px; color: #3a414c; line-height: 1.55; }
+
+  .stats { display: flex; gap: 20px; flex-wrap: wrap; }
+  .stat { flex: 1; min-width: 150px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px 22px; text-align: center; }
+  .stat .num { font-size: clamp(34px, 5vw, 56px); font-weight: 800; letter-spacing: -1px; line-height: 1; }
+  .stat .lbl { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+
+  .callout { border-radius: 14px; padding: 20px 24px; font-size: 16px; line-height: 1.6; }
+  .callout.warn { background: #fffbf0; border: 1px solid #f3e3b8; color: #6b5a1e; }
+  .callout.info { background: #eef4ff; border: 1px solid #c7d7f5; color: #1e3a5f; }
+  .callout b { font-weight: 800; }
+
+  .pill-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .pill { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 18px; font-size: 15px; font-weight: 600; }
+
+  a.btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 16px; font-weight: 700; padding: 13px 24px; border-radius: 12px; background: var(--accent); color: #fff; margin-top: 18px; transition: background .15s; }
+  a.btn:hover { background: var(--accent-2); }
+
+  /* agenda flow */
+  .flow { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .flow-item { display: flex; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; }
+  .flow-item .fn { flex: none; width: 40px; height: 40px; border-radius: 10px; color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+  .flow-item .ft { font-size: 16.5px; font-weight: 700; }
+  .flow-item .fd { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+  .flow-item .arrow { margin-left: auto; color: #c3cad4; font-size: 18px; }
+
+  /* divider & cover */
+  .slide.divider { background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #1e3a8a 100%); }
+  .slide.divider .big-no { font-size: clamp(70px, 12vw, 150px); font-weight: 800; color: rgba(255,255,255,.14); line-height: 1; }
+  .slide.divider h1 { color: #fff; }
+  .slide.divider .lead { color: #b9c4e0; }
+  .slide.divider .kicker { color: #7ea2ff; }
+  .slide.divider .kicker::before { background: #7ea2ff; }
+  .slide.cover { background: linear-gradient(135deg, #0f172a 0%, #172554 60%, #1d4ed8 130%); }
+  .slide.cover .kicker { color: #7ea2ff; }
+  .slide.cover .kicker::before { background: #7ea2ff; }
+  .slide.cover h1 { color: #fff; font-size: clamp(34px, 5vw, 60px); }
+  .slide.cover .lead { color: #c7d2ec; }
+  .cover-foot { margin-top: 34px; font-size: 15px; color: #8ea0c9; }
+
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; gap: 16px; padding: 0 24px; background: rgba(15,23,42,.92); color: #cbd5e1; z-index: 50; backdrop-filter: blur(6px); }
+  #bar .title { font-size: 14px; font-weight: 600; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #counter { font-size: 13px; font-variant-numeric: tabular-nums; color: #94a3b8; white-space: nowrap; }
+  #bar .spacer { flex: 1; }
+  .navbtn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .15s; }
+  .navbtn:hover { background: #334155; border-color: #475569; }
+  .navbtn:disabled { opacity: .35; cursor: default; }
+  .hint { font-size: 12px; color: #64748b; }
+
+  @media (max-width: 800px) {
+    .slide { padding: 46px 24px 76px; }
+    .grid.two, .grid.three { grid-template-columns: 1fr; }
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<div id="deck">
+
+  <!-- ===================== COVER ===================== -->
+  <section class="slide cover">
+    <div class="slide-inner">
+      <span class="kicker">软件外包创新实践实验室</span>
+      <h1 class="title">2027 国赛启动 · 新成员培训</h1>
+      <p class="lead">今天第一次和大家见面，聊一聊这个实验室的过去与现在，我们要一起做的事，以及接下来这个寒假和下学期，我们怎么走。</p>
+      <div class="cover-foot">谢波 · 浙江工商大学 计算机学院 · 2026 年 12 月</div>
+    </div>
+  </section>
+
+  <!-- ===================== AGENDA ===================== -->
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">议程</span>
+      <h1 class="title">今天按这条线走</h1>
+      <div class="rule"></div>
+      <div class="flow">
+        <div class="flow-item"><span class="fn" style="background:#64748b">1</span><div><div class="ft">相互认识</div><div class="fd">组长带组员介绍 · 个人自述 + 省赛收获</div></div><span class="arrow">→</span></div>
+        <div class="flow-item"><span class="fn" style="background:#2563eb">2</span><div><div class="ft">认识实验室</div><div class="fd">历史 · 两条业务线 · 比赛特点 · 今年成绩</div></div><span class="arrow">→</span></div>
+        <div class="flow-item"><span class="fn" style="background:#ea580c">3</span><div><div class="ft">加入实验室之后</div><div class="fd">梯队 · 真实项目价值 · 获得与付出 · 三个品质</div></div><span class="arrow">→</span></div>
+        <div class="flow-item"><span class="fn" style="background:#16a34a">4</span><div><div class="ft">AI 时代的学习方法</div><div class="fd">人机协作 · 控制动力 · quick learner · push</div></div><span class="arrow">→</span></div>
+        <div class="flow-item"><span class="fn" style="background:#7c3aed">5</span><div><div class="ft">环境与设备准备</div><div class="fd">设备 · GitHub · 云笔记 · 大模型 · Harness</div></div><span class="arrow">→</span></div>
+        <div class="flow-item"><span class="fn" style="background:#0891b2">6</span><div><div class="ft">进步与复盘 · 自主管理</div><div class="fd">怎么算进步 · 复盘三步 · 管理是最顶级能力</div></div><span class="arrow">→</span></div>
+        <div class="flow-item"><span class="fn" style="background:#4338ca">7</span><div><div class="ft">学习清单</div><div class="fd">三阶段课程：学会「和 AI 协作开发软件」</div></div><span class="arrow">→</span></div>
+        <div class="flow-item"><span class="fn" style="background:#ea580c">8</span><div><div class="ft">2027 国赛时间规划</div><div class="fd">放假前 · 寒假 · 开学后，两条主线</div></div></div>
+      </div>
+      <p class="lead" style="margin-top:14px">一句话主线：<b class="hl">认识人 → 认识实验室 → 知道规则 → 知道怎么学 → 拿到工具 → 领任务</b>。</p>
+    </div>
+  </section>
+
+  <!-- ===================== 01 相互认识 ===================== -->
+  <section class="slide divider">
+    <div class="slide-inner">
+      <div class="big-no">01</div>
+      <span class="kicker">Part 1</span>
+      <h1 class="title">相互认识</h1>
+      <p class="lead">先认识一下彼此——今天有很多同学是第一次见面。</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">相互认识</span>
+      <h1 class="title">请大家做一个简短的自我介绍</h1>
+      <div class="rule"></div>
+      <div class="grid two">
+        <div class="card" style="border-top:4px solid var(--accent)">
+          <div class="card-title"><span class="no" style="background:var(--accent)">冬</span>2026 冬季纳新</div>
+          <p style="margin-top:8px"><b>由组长来介绍</b>：介绍自己，也介绍自己的组员。</p>
+          <p style="margin-top:6px; color:var(--muted)">—— 让新团队一起亮个相。</p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--orange)">
+          <div class="card-title"><span class="no" style="background:var(--orange)">春/夏</span>2026 春、夏季纳新</div>
+          <p style="margin-top:8px"><b>简单介绍自己</b>：你是谁，以及<b>在之前的省赛当中有哪些收获</b>。</p>
+          <p style="margin-top:6px; color:var(--muted)">—— 几句话即可，不展开。</p>
+        </div>
+      </div>
+      <div class="callout info" style="margin-top:20px">每位同学<b>简短</b>说几句就好——认识人、记住脸，后面还要一起并肩作战半年。</div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 实验室简介 ===================== -->
+  <section class="slide divider">
+    <div class="slide-inner">
+      <div class="big-no">02</div>
+      <span class="kicker">Part 2</span>
+      <h1 class="title">认识实验室</h1>
+      <p class="lead">从 2008 年的软件外包实验室，到今天两条腿走路——比赛 + 承接项目。</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">实验室简介 · 历史</span>
+      <h1 class="title">十八年，一路走来</h1>
+      <div class="rule"></div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">2008</div>
+          <h4>软件外包实验室成立</h4>
+          <p>学校是软件外包人才培养试点，计算机学院开设了这个实验室；我最早就是这里的管理者。</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">起步阶段</div>
+          <h4>承接欧美外包真实项目</h4>
+          <p>二包、三包转包过来的真实项目，做真正的软件开发；本科生、研究生都参与。</p>
+        </div>
+        <div class="tl-item o">
+          <div class="tl-year">业务演进</div>
+          <h4>两条线并行</h4>
+          <p>一边承接校内/校外开发项目，一边参加两大软件服务外包学科竞赛。</p>
+        </div>
+        <div class="tl-item g">
+          <div class="tl-year">至今</div>
+          <h4>近 15 年比赛经验</h4>
+          <p>从刚开始成绩寥寥，到今年创下历史最好成绩。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">实验室简介 · 业务</span>
+      <h1 class="title">两条业务线</h1>
+      <div class="rule"></div>
+      <div class="grid two">
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--accent)">A</span>承接软件开发</div>
+          <ul>
+            <li>校内各部门的软件开发需求</li>
+            <li>校外企业的横向软件开发项目</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--orange)">B</span>两大比赛</div>
+          <ul>
+            <li>中国服务外包创新应用大赛（<b class="hl-o">国赛</b>）</li>
+            <li>浙江省软件外包创新应用大赛（<b class="hl-o">省赛</b>）</li>
+            <li>都是软件服务外包的学科竞赛，几乎每年都参加</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">实验室简介 · 比赛特点</span>
+      <h1 class="title">比赛是「命题作文」</h1>
+      <div class="rule"></div>
+      <ul class="list orange">
+        <li><b class="hl-o">无法提前准备</b>：必须在规定时间内，从企业给出的一批题目里选题，再按需求开发。</li>
+        <li>所以 <b class="hl-o">含金量很高</b>，有别于很多可以提前套路的比赛。</li>
+        <li><b class="hl-o">周期长</b>：国赛、省赛准备周期都是<b>半年起步</b>。</li>
+      </ul>
+      <div class="pill-row">
+        <div class="pill">国赛：<b class="hl-o">区域初赛 → 区域决赛 → 全国总决赛</b></div>
+        <div class="pill">省赛：<b class="hl-o">初赛 → 决赛</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">实验室简介 · 成绩</span>
+      <h1 class="title">今年，历史最好成绩</h1>
+      <div class="rule"></div>
+      <div class="stats">
+        <div class="stat"><div class="num" style="color:var(--orange)">2+2+1</div><div class="lbl">省赛：一等奖×2 · 二等奖×2 · 三等奖×1</div></div>
+        <div class="stat"><div class="num" style="color:var(--accent)">1+3</div><div class="lbl">国赛：二等奖×1 · 三等奖×3</div></div>
+        <div class="stat"><div class="num" style="color:var(--purple)">15 年</div><div class="lbl">一路积累的比赛经验</div></div>
+      </div>
+      <p class="lead" style="margin-top:22px">同时积累了大量<b class="hl">比赛经验、样板、模板</b>，这些是你们可以直接站上去的肩膀。</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">实验室简介 · 定位</span>
+      <h1 class="title">比赛与项目，相辅相成</h1>
+      <div class="rule"></div>
+      <ul class="list">
+        <li>我们<b class="hl">最主要的工作是比赛</b>。</li>
+        <li>每个比赛有半年周期，<b class="hl">比赛之余，我们承接项目</b>。</li>
+        <li>两件事相互促进：比赛锻炼真本领，项目提供真需求。</li>
+      </ul>
+      <div class="callout info" style="margin-top:24px">一句话：<b>以赛促练、以项目养赛</b>，让每位同学都在<b>真实世界里</b>长本事。</div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 加入后 ===================== -->
+  <section class="slide divider">
+    <div class="slide-inner">
+      <div class="big-no">03</div>
+      <span class="kicker">Part 3</span>
+      <h1 class="title">加入实验室之后</h1>
+      <p class="lead">怎么组队、能获得什么、要付出什么、要具备什么品质。</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">加入之后 · 组织</span>
+      <h1 class="title">梯队式组织，团队作战</h1>
+      <div class="rule"></div>
+      <ul class="list">
+        <li>一般<b class="hl">二年级加入</b>，参加比赛或项目。</li>
+        <li>这是<b class="hl">以团队为组织形态</b>的实践活动，<b class="hl-o">不是个人活动</b>。</li>
+        <li>高、低年级<b class="hl">配对</b>：通常<b>三年级 + 二年级</b>一起组队。</li>
+        <li>二年级先参与项目，<b class="hl">三年级当队长、主导项目</b>。</li>
+      </ul>
+      <div class="callout info" style="margin-top:22px">二年级升上三年级 → 成为队长或核心；再有新的二年级加入 → 这就是<b>滚动梯队</b>。</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">加入之后 · 价值</span>
+      <h1 class="title">核心价值：真实的项目体验</h1>
+      <div class="rule"></div>
+      <ul class="list orange">
+        <li>绝大多数课程和实践都是<b>模拟的、虚拟的</b>。</li>
+        <li>要成为<b>能解决问题的人</b>，就必须接触<b>真实世界</b>。</li>
+        <li>比赛与真实项目，正好提供这种<b class="hl-o">真实感</b>，<b>全方位锻炼人</b>。</li>
+      </ul>
+      <p class="lead" style="margin-top:22px">这是课堂里学不到的、也是这个实验室最值钱的地方。</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">加入之后 · 闭环</span>
+      <h1 class="title">解决真实问题，是一个完整闭环</h1>
+      <div class="rule"></div>
+      <div class="grid three">
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--accent)">1</span>搞清需求</div>
+          <p style="margin-top:8px">真实问题都是人的问题，要<b>沟通、交流</b>，把真正的问题搞清楚。</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--accent)">2</span>调配资源</div>
+          <p style="margin-top:8px">知识、能力、团队往往一开始都不够，要<b>自己学习、找资源、配资源</b>。</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--accent)">3</span>尝试解决</div>
+          <p style="margin-top:8px">要时间、有成败、要<b>调整</b>——这才是真实世界的样子。</p>
+        </div>
+      </div>
+      <div class="callout warn" style="margin-top:18px"><b>第 4 步同样重要：告诉别人「我解决了」。</b>通过文档、presentation / 宣讲、视频演示，甚至真正让别人把你的软件<b>用起来</b>。有些同学只会做、不会说，要练。</div>
+      <p class="lead" style="margin-top:18px">这四步，正是<b class="hl-o">国赛、省赛模拟的基本过程</b>。走过一两遍，能力会全面跃升。</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">加入之后 · 获得</span>
+      <h1 class="title">你能获得什么</h1>
+      <div class="rule"></div>
+      <div class="grid two">
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--green)">能力</span>脱胎换骨</div>
+          <p style="margin-top:8px">从一、二年级走过这些过程，到三年级，你会感到自己<b>脱胎换骨</b>。</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--orange)">副成果</span>水到渠成</div>
+          <ul>
+            <li><b>奖项</b> → 学校认可、保研加分</li>
+            <li><b>简历项目经历</b> → 求职、升学的项目佐证，能跟人聊项目开发</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout info" style="margin-top:20px"><b>能力真正提升之后，副成果自然水到渠成</b>——这才是我想让你们得到的东西。</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">加入之后 · 付出 ①</span>
+      <h1 class="title">你必须投入时间</h1>
+      <div class="rule"></div>
+      <ul class="list orange">
+        <li>时间不充分、精力不在实验室，这件事就<b class="hl-o">做不好</b>。</li>
+        <li>加入实验室 = 把<b>绝大多数时间投入科技实践</b>，会牺牲很多其他事和计划。</li>
+        <li>最佳实践时间：<b class="hl-o">两个假期</b> + 平时<b>开学到期中</b>这段。</li>
+      </ul>
+      <div class="callout warn" style="margin-top:22px">这些时间大家在做的事，要先撇开——比如<b>学车、过早出去实习</b>。先<b>具备相应能力</b>再真正走出学校、接触社会，否则两件事无法共同达成目标。</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">加入之后 · 付出 ②</span>
+      <h1 class="title">你必须学会服从</h1>
+      <div class="rule"></div>
+      <ul class="list orange">
+        <li>实验室的根本目的：<b class="hl-o">把项目开发好、要获奖</b>——这是终极目标。</li>
+        <li>围绕这个目标，指导老师、组长都有一套规划；<b>可以提建议，但必须服从</b>。</li>
+      </ul>
+      <div class="callout warn" style="margin-top:22px">我们要打造一支<b>能打胜仗的军队</b>。不服从、自己单干、个性太强、无法参与团队合作——这些是你要<b>舍弃</b>的。</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">加入之后 · 品质</span>
+      <h1 class="title">三个必备品质</h1>
+      <div class="rule"></div>
+      <div class="grid three">
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--accent)">1</span>专一</div>
+          <p style="margin-top:8px">同一时间只做一件事。不要在不同项目、不同老师、不同实验室之间同时分心。</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--orange)">2</span>攻坚克难</div>
+          <p style="margin-top:8px">容易的事价值不高；难的事才值得做、不能放弃。价值<b>因人而异</b>，对你有价值就值得投入。</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--green)">3</span>真投入实践</div>
+          <p style="margin-top:8px">不是空话：加班加点、请假缺课、通宵达旦、专注一件事，才出成果。</p>
+        </div>
+      </div>
+      <div class="callout warn" style="margin-top:20px">想<b>轻轻松松蹭点加分</b>？对我们、对你都没有意义。抱着这种心态，请认真考虑是否值得加入。</div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 AI 学习方法 ===================== -->
+  <section class="slide divider">
+    <div class="slide-inner">
+      <div class="big-no">04</div>
+      <span class="kicker">Part 4</span>
+      <h1 class="title">AI 时代的学习方法</h1>
+      <p class="lead">大模型与智能体带来的机遇、迷惑，以及你们真正要练的能力。</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">AI 时代 · 背景</span>
+      <h1 class="title">新一代 AI：冲击，更是机遇</h1>
+      <div class="rule"></div>
+      <div class="grid two">
+        <div class="card">
+          <div class="card-title" style="color:var(--green)">▲ 好处</div>
+          <ul>
+            <li><b>抹平差距</b>，普遍提高大多数人的开发技能。</li>
+            <li>过去没写过上万行代码，做软件很难；现在<b>不用前期训练就能写出原型</b>。</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color:#f3e3b8; background:#fffbf0;">
+          <div class="card-title" style="color:#b45309">▼ 坏处（很有迷惑性）</div>
+          <ul>
+            <li>让人觉得「不用深入学原理也能做出来」。</li>
+            <li>于是冒出危险的问题：<b>那我是不是不用深入学习了？</b></li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout warn" style="margin-top:20px">这是<b>有迷惑性、非常坏</b>的问题，请大家一开始就认清它。</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">AI 时代 · 形态</span>
+      <h1 class="title">人机协作，是回不去的主流</h1>
+      <div class="rule"></div>
+      <ul class="list">
+        <li>今后开发的主要形式 = <b class="hl">人机协作</b>：大模型及智能体辅助下的软件开发，也叫<b>智能软件开发 / 现代软件工程</b>。</li>
+        <li>这是主流，<b class="hl-o">回不去</b>——不能为了「练能力」就完全不用智能体。</li>
+        <li>所以你必须掌握一套<b class="hl">现代软件开发技能</b>：有自己的<b>技术栈</b>、符合喜好的<b>开发环境</b>，并学会这个开发过程。</li>
+      </ul>
+      <div class="callout info" style="margin-top:22px">大模型两周一版、都是顶级版本，<b>动力只会越来越强</b>——你要学会驾驭它，而不是被它带着走。</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">AI 时代 · 能力</span>
+      <h1 class="title">核心能力：控制好「动力」</h1>
+      <div class="rule"></div>
+      <p class="lead">真正要培养的，是当<b class="hl">动力（大模型）越来越大</b>时，能<b>有效控制它、为我所用</b>。</p>
+      <div class="grid two" style="margin-top:20px">
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--purple)">Harness</span>驾驭工程</div>
+          <p style="margin-top:8px">调度动力的「机构」，业界叫 <b>harness</b>。它不是大模型，是平台/引擎。</p>
+        </div>
+        <div class="card">
+          <div class="card-title" style="font-size:15px">国产 · 腾讯 WorkBuddy / CodeBuddy<br>国外 · OpenAI Codex / Claude Code / Gemini</div>
+        </div>
+      </div>
+      <div class="pill-row">
+        <div class="pill"><b class="hl">① 要能用</b></div>
+        <div class="pill"><b class="hl">② 要能改造、适配</b>到特定场景</div>
+      </div>
+      <div class="callout info" style="margin-top:18px">通用工具什么活都能干，但<b>什么都干得不精</b>；软件工程师要做的，就是把动力<b>改造、适配</b>，让它真正、更好地解决问题。</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">AI 时代 · 品质</span>
+      <h1 class="title">quick learner：最核心的品质</h1>
+      <div class="rule"></div>
+      <ul class="list orange">
+        <li>能<b class="hl-o">快速解决没见过的新问题</b>，对新问题拿出解决方案。</li>
+        <li>能<b class="hl-o">调动周围所有资源</b>（包括大模型等 AI 资源），<b>协同志同道合的伙伴</b>一起尝试解决。</li>
+        <li>无论哪个专业，这都是<b class="hl-o">最核心的能力</b>。</li>
+      </ul>
+      <div class="callout warn" style="margin-top:22px">正因如此，实验室<b>不会手把手教你</b>——老师只做「推你」这件事。</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">AI 时代 · 培养方式</span>
+      <h1 class="title">我的职责：push 你</h1>
+      <div class="rule"></div>
+      <div class="grid two">
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--accent)">1</span>资源与方向的 push</div>
+          <ul>
+            <li>好项目、有前景的需求、能锻炼人的比赛、好伙伴</li>
+            <li>系统性、顶级的思路和方法</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--orange)">2</span>deadline 与考察的 push</div>
+          <ul>
+            <li>没有时间约束，谈不上高效</li>
+            <li>截止前多次 push 你交成果、做汇报、推进进展</li>
+          </ul>
+        </div>
+      </div>
+      <p class="lead" style="margin-top:20px">时间约束，是真实世界项目里<b class="hl-o">最大的制约</b>；比赛也是如此，有开始、有截止。这就是实验室的核心培养方式。</p>
+    </div>
+  </section>
+
+  <!-- ===================== 05 环境 ===================== -->
+  <section class="slide divider">
+    <div class="slide-inner">
+      <div class="big-no">05</div>
+      <span class="kicker">Part 5</span>
+      <h1 class="title">环境与设备准备</h1>
+      <p class="lead">工欲善其事，必先利其器——先把自己的工作环境搭好。</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">环境准备</span>
+      <h1 class="title">先搭好自己的「五件套」</h1>
+      <div class="rule"></div>
+      <div class="grid two">
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--orange)">①</span>一台计算设备（最优先）</div>
+          <p style="margin-top:8px">现在最合适是<b>笔记本</b>，必须<b>了如指掌、完全掌控</b>：</p>
+          <ul>
+            <li>硬件接口：外置接口都清楚，缺的转换头提前买好（别到接投影仪时才抓瞎）</li>
+            <li>系统与软件：熟悉内置系统及常用功能</li>
+            <li>应用与模型：上面跑的应用、大模型和 Harness</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--accent)">②</span>个人私有 GitHub 账号</div>
+          <p style="margin-top:8px">源码管理的基本能力。</p>
+          <div class="card-title" style="margin-top:16px"><span class="no" style="background:var(--green)">③</span>云笔记</div>
+          <p style="margin-top:8px">记录阶段性成果，<b>绝不是 Word</b>；首推 <b>Notion</b>。</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--purple)">④</span>一套大模型配置方案</div>
+          <p style="margin-top:8px">国内、国外模型都行，但<b>不能「随便用」</b>：要有偏好——什么情况用哪个、哪类问题用哪个。</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--orange)">⑤</span>Harness 驾驭工程</div>
+          <p style="margin-top:8px">你的调度「引擎」是什么？<b>用法、运作方式、调试配置</b>都要非常清楚，才能持续用它解决实践任务。</p>
+        </div>
+      </div>
+      <p class="lead" style="margin-top:18px">这是一整套<b class="hl">平台技术开发环境的建设</b>。</p>
+    </div>
+  </section>
+
+  <!-- ===================== 06 进步与复盘 ===================== -->
+  <section class="slide divider">
+    <div class="slide-inner">
+      <div class="big-no">06</div>
+      <span class="kicker">Part 6</span>
+      <h1 class="title">进步与复盘</h1>
+      <p class="lead">怎么判断自己有没有进步？怎么把做过的事沉淀成自己的知识？</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">进步与复盘 · 衡量</span>
+      <h1 class="title">怎样算有进步？</h1>
+      <div class="rule"></div>
+      <div class="grid two">
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--green)">有</span>标志性成果</div>
+          <ul>
+            <li>获奖</li>
+            <li>国家认可的软件产权：软著、发明专利等</li>
+          </ul>
+          <p style="margin-top:8px; color:var(--muted)">进步显然。</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--accent)">没有</span>标志性成果，也有进步</div>
+          <ul>
+            <li>积累<b>解决过的问题</b>：拦住你一段时间 → 后来解决 = 往前走一步</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout info" style="margin-top:20px"><b>第一年、第二年解决了多少问题，每个都积累下来。</b>解决的问题越多，进步越大。前提是：问题必须来自<b>真实项目</b>——真项目才有价值的问题，模拟项目里的问题价值不大。</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">进步与复盘 · 方法</span>
+      <h1 class="title">复盘：把问题变成知识</h1>
+      <div class="rule"></div>
+      <div class="grid three">
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--accent)">1</span>准确描述问题</div>
+          <p style="margin-top:8px">正确、准确地写清楚问题本身。</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--accent)">2</span>描述解决过程</div>
+          <p style="margin-top:8px">不仅写问题，还要写<b>怎么解决的</b>。</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--accent)">3</span>吸纳他人思路</div>
+          <p style="margin-top:8px">把别人解决问题的过程<b>转化为自己的思路</b>。</p>
+        </div>
+      </div>
+      <ul class="list" style="margin-top:18px">
+        <li>不仅会解决，还要<b class="hl">把问题转成知识、萃取自己的知识</b>——别人看你的履历，要能看到这种能力与习惯。</li>
+        <li>频率：有人<b>每天</b>（睡前 5 分钟）、有人<b>每周</b>、有人<b>每月</b>一次。</li>
+        <li>平台：用 <b class="hl">Notion</b> 记复盘；<b class="hl">GitHub</b> 发表见解；关注<b class="hl">技术博客</b>（国内外大量程序员在分享经验、求助难题）。</li>
+      </ul>
+      <div class="callout info" style="margin-top:18px">时间一长，你这一年两年干了哪些事、积累了哪些资源和知识，<b>一目了然</b>。</div>
+    </div>
+  </section>
+
+  <!-- ===================== 07 自主管理 ===================== -->
+  <section class="slide divider">
+    <div class="slide-inner">
+      <div class="big-no">07</div>
+      <span class="kicker">Part 7</span>
+      <h1 class="title">学生自主管理</h1>
+      <p class="lead">成为一个管理者，是锻炼能力的重要方面。</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">自主管理</span>
+      <h1 class="title">管理，是最顶级的能力</h1>
+      <div class="rule"></div>
+      <p class="lead">管理 = <b class="hl">团结一个群体</b>：团结一群有共同价值目标的人，<b>充分调动每个人各自的能力</b>，组织大家一起去达成目标。</p>
+      <div class="grid three" style="margin-top:22px">
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--green)">小</span>几个骨干</div>
+          <p style="margin-top:8px">你身边的两三个人。</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--accent)">中</span>一个团队</div>
+          <p style="margin-top:8px">五个人，一起完成一个项目。</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--purple)">大</span>整个实验室</div>
+          <p style="margin-top:8px">十个团队 × 五人 = 五十人，完成更伟大的目标。</p>
+        </div>
+      </div>
+      <div class="callout info" style="margin-top:20px">这是<b>超越其他所有能力的最顶级能力</b>。希望大家都有这个意愿：<b>想当组长、想当团队管理者、主动承担</b>，协助老师把大团队、小团队、周边团队都管好，达成各层级的组织目标。</div>
+    </div>
+  </section>
+
+  <!-- ===================== 08 学习清单 ===================== -->
+  <section class="slide divider">
+    <div class="slide-inner">
+      <div class="big-no">08</div>
+      <span class="kicker">Part 8</span>
+      <h1 class="title">学习清单</h1>
+      <p class="lead">一份为你们准备的系统课程，学会「和 AI 协作开发软件」。</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">学习清单</span>
+      <h1 class="title">基于智能体的软件开发 · 三阶段</h1>
+      <div class="rule"></div>
+      <div class="grid three">
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--green)">1</span>入门热身</div>
+          <ul>
+            <li>Agentic AI（吴恩达）</li>
+            <li>Claude Code 短课</li>
+            <li>Learn Agentic Coding</li>
+          </ul>
+          <p style="margin-top:8px; color:var(--muted)">建立「跟 coding agent 协作」的手感。</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--accent)">2</span>系统学习（主线）</div>
+          <ul>
+            <li><b>CS146S</b>：The Modern Software Developer（Stanford）</li>
+          </ul>
+          <p style="margin-top:8px; color:var(--muted)">把「智能体辅助开发」学成体系。</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="no" style="background:var(--purple)">3</span>补基础（进阶）</div>
+          <ul>
+            <li>Berkeley LLM Agents MOOC</li>
+            <li>Advanced LLM Agents</li>
+            <li>Stanford CS329Z</li>
+          </ul>
+          <p style="margin-top:8px; color:var(--muted)">把智能体底层原理补扎实。</p>
+        </div>
+      </div>
+      <div class="callout info" style="margin-top:20px">之前实训没有系统要求过「怎么用大模型 + 智能体完成开发」，但业界其实已有一套成熟流程。我们把<b>业界顶级的课程</b>整理给你们，<b>短期投入、快速掌握</b>，比赛时就用起来。清单里还附了一份「备赛 + 学习」的双线时间规划。</div>
+      <a class="btn" href="https://sebestp.github.io/lab-training/" target="_blank">打开学习清单 ↗ sebestp.github.io/lab-training</a>
+    </div>
+  </section>
+
+  <!-- ===================== 09 国赛 ===================== -->
+  <section class="slide divider">
+    <div class="slide-inner">
+      <div class="big-no">09</div>
+      <span class="kicker">Part 9</span>
+      <h1 class="title">2027 国赛时间规划</h1>
+      <p class="lead">国赛马上启动，我们的时间节奏与任务安排。</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">国赛规划 · 节奏</span>
+      <h1 class="title">三个时间节点</h1>
+      <div class="rule"></div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">放假前 · 1 月 17 日前</div>
+          <h4>组队 + 选题</h4>
+          <p>赛题/通知出来前<b>完成组队、明确分工</b>（组长 / 核心骨干 / 成员）；题目出来<b>第一时间定题</b>并定任务分工。</p>
+        </div>
+        <div class="tl-item o">
+          <div class="tl-year">寒假 · 1 月 18 日起</div>
+          <h4>需求分析 + 技术预研</h4>
+          <p>理清哪些是赛题规定、哪些是自主发挥；明确<b>创新点、特色功能、特色技术</b>；敲定技术方案与架构；每个技术点<b>用小 demo 验证</b>「能不能用、怎么用」。</p>
+        </div>
+        <div class="tl-item g">
+          <div class="tl-year">开学后 · 3 月 1 日上课</div>
+          <h4>全力开发 + 集成合成</h4>
+          <p>距 4 月初赛作品提交<b>只有一个月</b>，加足马力投入开发与集成，<b>4 月提交初赛作品</b>；全程依托大模型与智能体辅助。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-inner">
+      <span class="kicker">国赛规划 · 主线</span>
+      <h1 class="title">两条并行主线</h1>
+      <div class="rule"></div>
+      <div class="grid two">
+        <div class="card" style="border-top:4px solid var(--orange)">
+          <div class="card-title"><span class="no" style="background:var(--orange)">备</span>备赛主线</div>
+          <ul>
+            <li>团队组建</li>
+            <li>选题分析</li>
+            <li>技术预研</li>
+            <li>产品开发</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top:4px solid var(--accent)">
+          <div class="card-title"><span class="no" style="background:var(--accent)">学</span>学习主线</div>
+          <ul>
+            <li>大家之前<b>没系统学过</b>大模型与智能体辅助开发</li>
+            <li>备赛同时，用丰富的课程<b>系统性学习</b></li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout warn" style="margin-top:20px">这个寒假会比较忙碌——但希望大家<b>真正通过这种忙碌有所收获</b>。这也是我们后期的整体安排。</div>
+    </div>
+  </section>
+
+  <!-- ===================== END ===================== -->
+  <section class="slide cover">
+    <div class="slide-inner" style="text-align:center">
+      <span class="kicker">共勉</span>
+      <h1 class="title">把能力做出来</h1>
+      <p class="lead" style="margin:18px auto 0">真正的能力，是靠「做」出来的。<br>把每一个真问题解决掉，把每一次经历复盘成知识——<br>奖项、加分、项目经历，都会<b style="color:#7ea2ff">水到渠成</b>。</p>
+      <div class="cover-foot" style="margin-top:40px">软件外包创新实践实验室 · 2027 国赛，我们一起把它拿下。</div>
+    </div>
+  </section>
+
+</div>
+
+<!-- bottom bar -->
+<div id="bar">
+  <span class="title" id="barTitle">2027 国赛启动 · 新成员培训</span>
+  <span class="spacer"></span>
+  <span class="hint">← → 翻页 · 空格前进 · F 全屏</span>
+  <span id="counter">1 / 1</span>
+  <button class="navbtn" id="prevBtn" title="上一页 (←)">‹</button>
+  <button class="navbtn" id="nextBtn" title="下一页 (→)">›</button>
+</div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var deck = document.getElementById('deck');
+  var progress = document.getElementById('progress');
+  var counter = document.getElementById('counter');
+  var barTitle = document.getElementById('barTitle');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var idx = 0, N = slides.length;
+
+  function render() {
+    slides.forEach(function (s, i) { s.classList.toggle('active', i === idx); });
+    progress.style.width = ((idx + 1) / N * 100) + '%';
+    counter.textContent = (idx + 1) + ' / ' + N;
+    var k = slides[idx].querySelector('.kicker');
+    var t = slides[idx].querySelector('h1');
+    barTitle.textContent = (k ? k.textContent + ' · ' : '') + (t ? t.textContent : '2027 国赛启动 · 新成员培训');
+    prevBtn.disabled = (idx === 0);
+    nextBtn.disabled = (idx === N - 1);
+  }
+  function go(i) { idx = Math.max(0, Math.min(N - 1, i)); render(); }
+  function next() { go(idx + 1); }
+  function prev() { go(idx - 1); }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(N - 1); }
+    else if (e.key === 'f' || e.key === 'F') { toggleFS(); }
+  });
+
+  nextBtn.addEventListener('click', next);
+  prevBtn.addEventListener('click', prev);
+
+  deck.addEventListener('click', function (e) {
+    if (e.target.closest('a') || e.target.closest('button')) return;
+    next();
+  });
+
+  var x0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 60) { dx < 0 ? next() : prev(); }
+    x0 = null;
+  }, { passive: true });
+
+  function toggleFS() {
+    if (!document.fullscreenElement) {
+      (document.documentElement.requestFullscreen || function () {}).call(document.documentElement);
+    } else {
+      (document.exitFullscreen || function () {}).call(document);
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
